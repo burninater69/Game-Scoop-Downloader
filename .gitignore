@@ -1,0 +1,25 @@
+# ffmpeg binary — auto-downloaded by install.bat, not tracked
+ffmpeg.exe
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Editor/IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Downloaded episodes (if the user ever sets output dir inside the repo)
+*.mp3
+*.m4a
+
+# Local URL cache
+.game_scoop_cache.json
