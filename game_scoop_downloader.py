@@ -11,6 +11,8 @@ Setup:
   3. python game_scoop_downloader.py
 """
 
+__version__ = "1.0.0"
+
 import tkinter as tk
 from tkinter import ttk, filedialog, scrolledtext, messagebox
 import threading
@@ -74,7 +76,7 @@ class GameScoopDownloader:
 
     def __init__(self):
         self.root = tk.Tk()
-        self.root.title("Game Scoop! Podcast Downloader")
+        self.root.title(f"Game Scoop! Podcast Downloader v{__version__}")
         self.root.geometry("900x680")
         self.root.minsize(700, 560)
 
@@ -91,6 +93,7 @@ class GameScoopDownloader:
         self._auto_detect_ffmpeg()
         self._check_ffmpeg_async()
         self._poll_log()
+        self._log(f"Game Scoop! Podcast Downloader v{__version__} started.")
 
     # ── Cache ─────────────────────────────────────────────────────────────────
 
@@ -124,7 +127,7 @@ class GameScoopDownloader:
 
         # Title
         ttk.Label(
-            pad, text="Game Scoop! Podcast Downloader",
+            pad, text=f"Game Scoop! Podcast Downloader  v{__version__}",
             font=("Segoe UI", 15, "bold")
         ).grid(row=0, column=0, pady=(0, 10))
 
