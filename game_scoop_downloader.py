@@ -414,6 +414,10 @@ class GameScoopDownloader:
         self._log("  Downloading…")
         self._download(info.download_url, tmp)
 
+        # iOS Apple Podcasts reads COMM / ©cmt for the list-view description
+        # preview on sideloaded files — so put the description first, article
+        # URL as a trailing line.
+        comment = _build_comment(info.description, ep_num, info.article_url)
         meta = {
             "title":       safe,
             "artist":      "Game Scoop! / IGN",
@@ -421,7 +425,7 @@ class GameScoopDownloader:
             "track":       str(ep_num),
             "genre":       "Podcast",
             "date":        info.date_str or "",
-            "comment":     f"Episode {ep_num} | {info.article_url}",
+            "comment":     comment,
             "description": info.description or "",
         }
         if info.description:
@@ -1068,7 +1072,7 @@ class GameScoopDownloader:
                     "track":       str(ep_num),
                     "genre":       "Podcast",
                     "date":        date_str,
-                    "comment":     f"Episode {ep_num} | {article_url}",
+                    "comment":     _build_comment(description, ep_num, article_url),
                     "description": description,
                 }
                 if description:
@@ -1156,6 +1160,23 @@ def _is_gamescoop_url(url: str) -> bool:
     """Return True if url is any Game Scoop article on IGN (loose: no episode-number check)."""
     url_l = url.lower()
     return "ign.com" in url_l and "game-scoop" in url_l and "/articles/" in url_l
+
+
+def _build_comment(description: str | None, ep_num: int, article_url: str | None) -> str:
+    """Assemble the comment/©cmt field.
+
+    iOS Apple Podcasts reads COMM (MP3) / ©cmt (M4A) for the list-view preview
+    text on sideloaded files, so the description goes first; article URL trails.
+    """
+    desc = (description or "").strip()
+    parts = []
+    if desc:
+        parts.append(desc)
+    src_line = f"Episode {ep_num}"
+    if article_url:
+        src_line += f" | {article_url}"
+    parts.append(src_line)
+    return "\n\n".join(parts)
 
 
 def _date_from_url(url: str) -> str | None:
